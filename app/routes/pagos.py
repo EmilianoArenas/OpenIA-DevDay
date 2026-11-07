@@ -12,6 +12,7 @@ from app.services.qr_service import generar_qr_pago
 from app.services.codi_service import (
     estado_integracion_pey,
     solicitar_cobro_codi,
+    consultar_estado_pago_pey,
     liquidar_pago_codi,
     verificar_firma_webhook,
 )
@@ -180,14 +181,40 @@ def confirmar_pago_demo(negocio_id, pago_id):
     }), 200
 
 
+@pagos_bp.route("/api/negocios/<int:negocio_id>/pagos/<int:pago_id>/sincronizar-pey", methods=["POST"])
+def sincronizar_pago_pey(negocio_id, pago_id):
+    """Consulta en vivo en api.pey.mx si el QR o Push CoDi ya fue pagado en el banco."""
+    pago = Pago.query.filter_by(id=pago_id, negocio_id=negocio_id).first()
+    if not pago:
+        return jsonify({"error": "Pago no encontrado"}), 404
+
+    if pago.estado == "confirmado":
+        return jsonify({
+            "pagado": True,
+            "mensaje": "Este pago ya se encuentra confirmado.",
+            "pago": pago.to_dict(),
+        }), 200
+
+    try:
+        resultado = consultar_estado_pago_pey(pago)
+        return jsonify(resultado), 200
+    except RuntimeError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
 @pagos_bp.route("/api/webhooks/pey", methods=["POST"])
 def webhook_pey_codi():
     """
     Endpoint receptor de Webhooks en tiempo real de la API gratuita de pey (CoDi).
-    Concilia automáticamente el cobro/pago, registra movimientos e impacta inventario u órdenes B2B.
+    Soporta tanto el esquema oficial de pey (`codi.qr.payment_received` / `codi.pn.payment_received`
+    con `codiQrId` / `transactionId` y cabecera `webhook-signature`) como el simulador local.
     """
     raw_body = request.get_data()
-    firma = request.headers.get("X-Signature") or request.headers.get("X-Pey-Signature", "")
+    firma = (
+        request.headers.get("webhook-signature")
+        or request.headers.get("X-Signature")
+        or request.headers.get("X-Pey-Signature", "")
+    )
     if not verificar_firma_webhook(raw_body, firma):
         return jsonify({"error": "Firma de webhook inválida"}), 401
 
@@ -195,10 +222,20 @@ def webhook_pey_codi():
     data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
 
     referencia = data.get("reference") or data.get("referencia")
-    external_id = data.get("transactionId") or data.get("external_id")
+    external_id = (
+        data.get("codiQrId")
+        or data.get("transactionId")
+        or data.get("external_id")
+        or data.get("id")
+    )
     pago_id = data.get("pago_id")
-    tracking_code = data.get("trackingCode") or data.get("tracking_code")
-    status = str(data.get("status", "APPROVED")).upper()
+    tracking_code = (
+        data.get("trackingCode")
+        or data.get("tracking_code")
+        or data.get("transactionId")
+    )
+    event_type = payload.get("type") or payload.get("eventType") or "codi.qr.payment_received"
+    status = str(data.get("status", "PAID")).upper()
 
     pago = None
     if pago_id:
@@ -223,7 +260,7 @@ def webhook_pey_codi():
     resultado = liquidar_pago_codi(pago, tracking_code=tracking_code)
     return jsonify({
         "mensaje": "Webhook CoDi (pey) procesado y liquidado en tiempo real",
-        "evento": payload.get("eventType", "codi.payment.completed"),
+        "evento": event_type,
         "tracking_code": resultado.get("tracking_code") or pago.tracking_code,
         "ya_procesado": resultado.get("ya_procesado", False),
         "alertas_stock": resultado.get("alertas_stock", []),

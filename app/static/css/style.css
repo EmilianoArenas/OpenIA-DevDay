@@ -975,6 +975,13 @@ tr:last-child td {
     margin-bottom: 14px;
 }
 
+.label-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
 .qr-result {
     margin-top: 20px;
     padding-top: 18px;

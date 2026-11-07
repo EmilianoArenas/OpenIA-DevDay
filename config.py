@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env", override=True)
 
 
 class Config:
@@ -19,8 +19,10 @@ class Config:
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
-    # Integración CoDi vía API gratuita de pey
+    # Integración CoDi vía API oficial de pey (https://docs.pey.mx)
+    # PEY_BASE_URL: https://api.pey.mx (producción) o https://api.dev.pey.mx (pruebas dev)
     PEY_MODE = os.getenv("PEY_MODE", "hybrid")
     PEY_API_KEY = os.getenv("PEY_API_KEY", "")
-    PEY_BASE_URL = os.getenv("PEY_BASE_URL", "https://api.pey.mx/v1")
+    PEY_BASE_URL = os.getenv("PEY_BASE_URL", "https://api.pey.mx")
+    PEY_BANK_ACCOUNT_ID = os.getenv("PEY_BANK_ACCOUNT_ID", "")
     PEY_WEBHOOK_SECRET = os.getenv("PEY_WEBHOOK_SECRET", "")

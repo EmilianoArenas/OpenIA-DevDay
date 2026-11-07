@@ -63,14 +63,19 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="monto-pago">Monto total (MXN)</label>
+                    <div class="label-with-action">
+                        <label for="monto-pago">Monto total (MXN)</label>
+                        <button type="button" id="btn-monto-centavo" class="btn-chip btn-chip-codi">
+                            🧪 Prueba $0.01 MXN
+                        </button>
+                    </div>
                     <input
                         type="number"
                         id="monto-pago"
                         name="monto"
                         min="0.01"
                         step="0.01"
-                        placeholder="0.00"
+                        placeholder="0.01"
                         required
                     >
                 </div>
@@ -99,6 +104,9 @@
                 </p>
 
                 <div class="qr-actions">
+                    <button type="button" id="btn-sincronizar-pey" class="btn-secondary hidden">
+                        🔄 Verificar pago en pey.mx
+                    </button>
                     <button type="button" id="btn-simular-pago" class="primary-button">
                         ⚡ Simular Webhook pey (Liquidar SPEI)
                     </button>

@@ -9,6 +9,7 @@ let carritoCodi = [];
 export function inicializarPagos() {
     const formulario = document.getElementById("form-pago");
     const botonSimular = document.getElementById("btn-simular-pago");
+    const botonSincronizar = document.getElementById("btn-sincronizar-pey");
     const botonCancelar = document.getElementById("btn-cancelar-pago-activo");
     const btnAgregarItem = document.getElementById("btn-agregar-item-codi");
     const radiosModo = document.querySelectorAll('input[name="tipo_cobro"]');
@@ -23,6 +24,18 @@ export function inicializarPagos() {
         btnAgregarItem.addEventListener("click", agregarSeleccionadoAlCarrito);
     }
 
+    const btnCentavo = document.getElementById("btn-monto-centavo");
+    if (btnCentavo) {
+        btnCentavo.addEventListener("click", () => {
+            const inputMonto = document.getElementById("monto-pago");
+            const inputConcepto = document.getElementById("concepto-pago");
+            if (inputMonto) inputMonto.value = "0.01";
+            if (inputConcepto && !inputConcepto.value.trim()) {
+                inputConcepto.value = "Prueba CoDi pey CuentaClara";
+            }
+        });
+    }
+
     document.addEventListener("agregar-producto-codi", evento => {
         const prod = evento.detail;
         agregarProductoObjetoAlCarrito(prod, 1);
@@ -31,6 +44,7 @@ export function inicializarPagos() {
 
     formulario.addEventListener("submit", crearSolicitud);
     if (botonSimular) botonSimular.addEventListener("click", dispararWebhookSimulado);
+    if (botonSincronizar) botonSincronizar.addEventListener("click", sincronizarEstadoRealPey);
     if (botonCancelar) botonCancelar.addEventListener("click", cancelarPagoActivo);
 
     cargarEstadoPey();
@@ -215,8 +229,41 @@ export function mostrarQR(pago) {
     imagen.src = `/api/negocios/${negocioActual.id}/pagos/${pago.id}/qr?t=${Date.now()}`;
 
     const pendiente = pago.estado === "pendiente";
+    const btnSincronizar = document.getElementById("btn-sincronizar-pey");
+    if (btnSincronizar) btnSincronizar.classList.toggle("hidden", !(pendiente && pago.modo === "pey"));
     if (btnSimular) btnSimular.classList.toggle("hidden", !pendiente);
     if (btnCancelar) btnCancelar.classList.toggle("hidden", !pendiente);
+}
+
+async function sincronizarEstadoRealPey() {
+    if (!negocioActual || !pagoSeleccionado) return;
+    const btn = document.getElementById("btn-sincronizar-pey");
+    if (btn) btn.disabled = true;
+
+    try {
+        const resp = await fetch(
+            `/api/negocios/${negocioActual.id}/pagos/${pagoSeleccionado.id}/sincronizar-pey`,
+            { method: "POST" }
+        );
+        const datos = await resp.json();
+        if (!resp.ok) throw new Error(datos.error || "No se pudo consultar pey.mx");
+
+        if (datos.pagado) {
+            mostrarToast(datos.mensaje || "Pago confirmado en pey.mx", "success");
+            pagoSeleccionado = null;
+            document.getElementById("resultado-qr").classList.add("hidden");
+            await cargarPagos();
+            await cargarResumen();
+            await cargarMovimientos();
+            await cargarInventario();
+        } else {
+            mostrarToast(datos.mensaje || "Aún pendiente en el banco", "info");
+        }
+    } catch (error) {
+        mostrarToast(error.message, "error");
+    } finally {
+        if (btn) btn.disabled = false;
+    }
 }
 
 export async function dispararWebhookPorReferencia(referencia) {
@@ -358,6 +405,18 @@ export async function cargarPagos() {
             tdAcciones.appendChild(btnQR);
 
             if (pago.estado === "pendiente") {
+                if (pago.modo === "pey") {
+                    const btnSync = document.createElement("button");
+                    btnSync.type = "button";
+                    btnSync.className = "btn-chip btn-chip-ok";
+                    btnSync.textContent = "🔄 Verificar pey";
+                    btnSync.addEventListener("click", async () => {
+                        pagoSeleccionado = pago;
+                        await sincronizarEstadoRealPey();
+                    });
+                    tdAcciones.appendChild(btnSync);
+                }
+
                 const btnLiquidar = document.createElement("button");
                 btnLiquidar.type = "button";
                 btnLiquidar.className = "btn-chip btn-chip-codi";
