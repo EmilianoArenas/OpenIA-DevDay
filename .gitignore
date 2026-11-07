@@ -1,0 +1,21 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Variables privadas
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Base de datos
+instance/*.db
+
+# Pruebas
+.pytest_cache/
+.coverage
+
+# Editores
+.vscode/
+.idea/

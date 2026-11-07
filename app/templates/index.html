@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuentaClara | Panel financiero</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        {% include 'partials/sidebar.html' %}
+
+        <main class="main-content">
+
+            {% include 'pages/dashboard.html' %}
+
+            {% include 'pages/pagos.html' %}
+
+            {% include 'pages/asistente.html' %}
+
+        </main>
+
+    </div>
+
+    {% include 'partials/modal_movimiento.html' %}
+
+    <script type="module"
+        src="{{ url_for('static', filename='js/app.js') }}">
+    </script>
+
+</body>
+</html>

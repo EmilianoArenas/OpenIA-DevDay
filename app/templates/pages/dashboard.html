@@ -1,0 +1,96 @@
+
+<!-- Contenido principal -->
+<section id="vista-dashboard" class="page-view">
+<header class="topbar">
+    <div>
+        <p class="welcome-text">PANEL FINANCIERO</p>
+        <h1>Bienvenido a CuentaClara</h1>
+        <p class="subtitle">Aquí tienes el resumen de tu negocio.</p>
+    </div>
+
+    <div class="business-badge">
+        <span class="business-avatar">C</span>
+        <span id="nombre-negocio">Cargando negocio...</span>
+    </div>
+</header>
+
+<!-- Resumen financiero -->
+<section class="summary-section">
+    <div class="section-heading">
+        <div>
+            <h2>Resumen financiero</h2>
+            <p>Conoce el estado actual de tu negocio.</p>
+        </div>
+    </div>
+
+    <div class="summary-grid">
+
+        <article class="summary-card">
+            <div class="card-top">
+                <span>Ingresos</span>
+                <span class="card-icon income-icon">↗</span>
+            </div>
+            <h3 id="total-ingresos">$0.00</h3>
+            <p>Dinero que ha entrado</p>
+        </article>
+
+        <article class="summary-card">
+            <div class="card-top">
+                <span>Gastos</span>
+                <span class="card-icon expense-icon">↙</span>
+            </div>
+            <h3 id="total-gastos">$0.00</h3>
+            <p>Dinero que ha salido</p>
+        </article>
+
+        <article class="summary-card">
+            <div class="card-top">
+                <span>Ganancias</span>
+                <span class="card-icon profit-icon">◇</span>
+            </div>
+            <h3 id="total-ganancias">$0.00</h3>
+            <p>Resultado de tu negocio</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- Movimientos -->
+<section class="movements-section">
+    <div class="section-heading">
+        <div>
+            <h2>Movimientos recientes</h2>
+            <p>Consulta los últimos ingresos y gastos registrados.</p>
+        </div>
+
+        <h2 id="titulo-modal">Nuevo movimiento</h2>
+
+        <button class="primary-button" id="btn-nuevo-movimiento">
+            + Nuevo movimiento
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Categoría</th>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Monto</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-movimientos">
+                <tr>
+                    <td colspan="5" class="empty-message">
+                        Cargando movimientos...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</section>
