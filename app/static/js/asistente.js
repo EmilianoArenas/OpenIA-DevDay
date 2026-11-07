@@ -19,6 +19,11 @@ export function inicializarAsistente() {
     const btnPiloto = document.getElementById("btn-piloto-autonomo");
     const btnAtajoSidebar = document.getElementById("btn-atajo-autonomo");
     const btnAlertaDash = document.getElementById("btn-alerta-autonomo");
+    const btnVoz = document.getElementById("btn-voz-asistente");
+
+    if (btnVoz && input) {
+        inicializarDictadoVoz(btnVoz, input);
+    }
 
     if (form) {
         form.addEventListener("submit", async event => {
@@ -58,6 +63,60 @@ export function inicializarAsistente() {
     });
 
     cargarEstadoAgentes();
+}
+
+function inicializarDictadoVoz(boton, input) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+        boton.addEventListener("click", () => {
+            mostrarToast("Usa Chrome o Edge para dictado por voz en español", "info");
+        });
+        return;
+    }
+
+    const reconocimiento = new SpeechRec();
+    reconocimiento.lang = "es-MX";
+    reconocimiento.interimResults = false;
+    reconocimiento.maxAlternatives = 1;
+    let escuchando = false;
+
+    boton.addEventListener("click", () => {
+        if (escuchando) {
+            reconocimiento.stop();
+            return;
+        }
+        try {
+            reconocimiento.start();
+        } catch (e) {
+            console.error(e);
+        }
+    });
+
+    reconocimiento.addEventListener("start", () => {
+        escuchando = true;
+        boton.classList.add("listening");
+        mostrarToast("🎙️ Escuchando instrucción para tus agentes...", "info");
+    });
+
+    reconocimiento.addEventListener("end", () => {
+        escuchando = false;
+        boton.classList.remove("listening");
+    });
+
+    reconocimiento.addEventListener("result", async event => {
+        const texto = event.results?.[0]?.[0]?.transcript?.trim() || "";
+        if (texto) {
+            input.value = texto;
+            await enviarInstruccionAgentes(texto);
+            input.value = "";
+        }
+    });
+
+    reconocimiento.addEventListener("error", () => {
+        escuchando = false;
+        boton.classList.remove("listening");
+        mostrarToast("No se detectó audio o faltó permiso del micrófono", "warn");
+    });
 }
 
 async function cargarEstadoAgentes() {

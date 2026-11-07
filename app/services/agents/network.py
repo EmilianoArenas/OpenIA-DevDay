@@ -9,6 +9,19 @@ from app.models.proveedor import Proveedor, OrdenCompra, MensajeProveedor
 from app.services.agents.tools import ContextoHerramientasAgentes
 
 
+def _crear_cliente_gemini(api_key: str):
+    """Crea el cliente oficial google-genai con timeout acotado para baja latencia."""
+    from google import genai
+    from google.genai import types
+    return genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=20000,
+            retry_options=types.HttpRetryOptions(attempts=2),
+        ),
+    )
+
+
 def _ejecutar_subagente_gemini(client, model_name: str, nombre_agente: str, system_prompt: str, herramientas: list, instruccion: str) -> str:
     """Ejecuta un sub-agente especializado con su propio system prompt y herramientas aisladas."""
     from google.genai import types
@@ -34,10 +47,9 @@ def _orquestar_con_gemini(api_key: str, model_name: str, negocio: Negocio, mensa
       2. Agente CoDi y Finanzas (pey.mx)
       3. Agente de Proveedores B2B
     """
-    from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = _crear_cliente_gemini(api_key)
 
     ctx.registrar_traza(
         agente="Orquestador Central",
@@ -287,7 +299,7 @@ def ejecutar_red_agentes(negocio_id: int, mensaje: str, historial: list = None) 
 
     ctx = ContextoHerramientasAgentes(negocio_id=negocio_id)
     api_key = current_app.config.get("GEMINI_API_KEY", "").strip()
-    model_name = current_app.config.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model_name = current_app.config.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     motor_usado = "local_multiagent"
     if api_key:
@@ -441,13 +453,12 @@ def simular_respuesta_proveedor(negocio_id: int, proveedor_id: int) -> dict:
         orden_actualizada = True
 
     api_key = current_app.config.get("GEMINI_API_KEY", "").strip()
-    model_name = current_app.config.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model_name = current_app.config.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     texto_respuesta = ""
     if api_key:
         try:
-            from google import genai
-            client = genai.Client(api_key=api_key)
+            client = _crear_cliente_gemini(api_key)
             historial_txt = "\n".join(f"{m.remitente}: {m.contenido}" for m in ultimos_mensajes)
             info_orden = (
                 f"Orden reciente: {ultima_orden.folio} por ${ultima_orden.total:.2f} MXN ({ultima_orden.estado})."

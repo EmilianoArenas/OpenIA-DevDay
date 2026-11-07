@@ -17,7 +17,7 @@ class Config:
 
     # Gemini API (Red de Agentes IA)
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     # Integración CoDi vía API oficial de pey (https://docs.pey.mx)
     # PEY_BASE_URL: https://api.pey.mx (producción) o https://api.dev.pey.mx (pruebas dev)

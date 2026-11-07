@@ -1158,6 +1158,31 @@ tr:last-child td {
     min-width: 0;
 }
 
+.btn-voice {
+    width: 42px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 17px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.16s ease;
+}
+
+.btn-voice:hover {
+    border-color: var(--accent-ai);
+    background: #faf5ff;
+}
+
+.btn-voice.listening {
+    background: #fee2e2;
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
 /* ==================== MULTI-AGENT CONSOLE ==================== */
 .agent-nodes-grid {
     display: grid;

@@ -9,7 +9,7 @@ asistente_bp = Blueprint("asistente", __name__)
 @asistente_bp.route("/api/asistente/estado", methods=["GET"])
 def estado_red_agentes():
     api_key = current_app.config.get("GEMINI_API_KEY", "").strip()
-    modelo = current_app.config.get("GEMINI_MODEL", "gemini-2.5-flash")
+    modelo = current_app.config.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     return jsonify({
         "gemini_activo": bool(api_key),
         "modelo": modelo if api_key else "Motor Multi-Agente Local (configura GEMINI_API_KEY para LLM en vivo)",
