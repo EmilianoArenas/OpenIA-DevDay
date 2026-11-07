@@ -1,24 +1,49 @@
-<aside class="sidebar">
-
+<aside id="app-sidebar" class="sidebar">
     <div class="brand">
-        <h2>CuentaClara</h2>
-        <p>Tu negocio, tus números</p>
+        <div class="brand-icon">C</div>
+        <div class="brand-text">
+            <h2>CuentaClara</h2>
+            <p>CoDi · pey · Red de Agentes</p>
+        </div>
+        <button type="button" id="btn-cerrar-sidebar" class="mobile-close-sidebar" aria-label="Cerrar menú">×</button>
     </div>
 
     <nav class="navigation">
-
         <a href="#" class="nav-link active" data-view="dashboard">
-            ▦ Dashboard
+            <span class="nav-label"><span>▦</span> Panel General</span>
+        </a>
+
+        <a href="#" class="nav-link" data-view="inventario">
+            <span class="nav-label"><span>📦</span> Inventario</span>
+            <span id="badge-stock-sidebar" class="nav-badge nav-badge-danger hidden">0</span>
         </a>
 
         <a href="#" class="nav-link" data-view="pagos">
-            ◈ Pagos
+            <span class="nav-label"><span>◈</span> Cobros CoDi</span>
+            <span id="badge-pagos-sidebar" class="nav-badge nav-badge-warn hidden">0</span>
         </a>
 
-        <a href="#" class="nav-link" data-view="asistente">
-            ✦ Asistente IA
+        <a href="#" class="nav-link" data-view="proveedores">
+            <span class="nav-label"><span>🚚</span> Proveedores B2B</span>
         </a>
 
+        <a href="#" class="nav-link nav-link-ai" data-view="asistente">
+            <span class="nav-label"><span>✦</span> Red de Agentes IA</span>
+        </a>
     </nav>
 
+    <div class="sidebar-autopilot-card">
+        <p class="autopilot-title">✦ Copiloto Autónomo</p>
+        <p class="autopilot-desc">Detecta stock bajo, contacta proveedores y prepara pagos CoDi en un clic.</p>
+        <button type="button" id="btn-atajo-autonomo" class="btn-autopilot">
+            🚀 Ejecutar Piloto IA
+        </button>
+    </div>
+
+    <div class="sidebar-footer">
+        <div>
+            <span class="status-dot"></span>
+            <span id="estado-pey-sidebar">CoDi pey.mx · 0% comisión</span>
+        </div>
+    </div>
 </aside>

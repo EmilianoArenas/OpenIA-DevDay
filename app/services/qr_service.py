@@ -1,4 +1,4 @@
-
+import base64
 import io
 import json
 import qrcode
@@ -6,28 +6,33 @@ import qrcode
 
 def generar_qr_pago(pago):
     """
-    Genera un QR de demostración con los datos de un pago.
-    No contiene información bancaria ni permite cobrar.
+    Genera una imagen PNG con el código QR del cobro CoDi.
+    Si pey devolvió un QR base64 directo, lo decodifica; en otro caso codifica el payload CoDi.
     """
+    if pago.codi_payload and pago.codi_payload.startswith("data:image/png;base64,"):
+        b64_data = pago.codi_payload.split(",", 1)[1]
+        archivo = io.BytesIO(base64.b64decode(b64_data))
+        archivo.seek(0)
+        return archivo
 
-    informacion = {
-        "aplicacion": "CuentaClara",
-        "modo": "demo",
-        "pago_id": pago.id,
-        "negocio_id": pago.negocio_id,
-        "referencia": pago.referencia,
-        "monto": str(pago.monto),
-        "concepto": pago.concepto
-    }
-    #convertir a texto formato json
-    contenido = json.dumps(
-        informacion,
-        ensure_ascii=False#dejar caracteres especiales 
-    )
+    if pago.codi_payload:
+        contenido = pago.codi_payload
+    else:
+        informacion = {
+            "aplicacion": "CuentaClara",
+            "protocolo": "CoDi",
+            "modo": pago.modo,
+            "pago_id": pago.id,
+            "negocio_id": pago.negocio_id,
+            "referencia": pago.referencia,
+            "monto": str(pago.monto),
+            "concepto": pago.concepto,
+        }
+        contenido = json.dumps(informacion, ensure_ascii=False)
 
     codigo = qrcode.QRCode(
         version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_M,#an tolerante será el código QR ante daños
+        error_correction=qrcode.constants.ERROR_CORRECT_M,
         box_size=10,
         border=4
     )
@@ -36,7 +41,7 @@ def generar_qr_pago(pago):
     codigo.make(fit=True)
 
     imagen = codigo.make_image(
-        fill_color="black",
+        fill_color="#0f2936",
         back_color="white"
     )
 

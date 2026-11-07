@@ -1,0 +1,100 @@
+<section id="vista-asistente" class="page-view hidden">
+    <header class="page-header">
+        <div>
+            <p class="welcome-text">ORQUESTACIÓN MULTI-AGENTE CON GOOGLE GEMINI</p>
+            <h1>Red de Agentes CuentaClara</h1>
+            <p class="subtitle">Cuatro agentes especializados colaborando sobre tu inventario, pagos CoDi (pey) y proveedores.</p>
+        </div>
+
+        <button type="button" id="btn-piloto-autonomo" class="primary-button btn-glow">
+            🚀 Piloto Automático (Auditar + Pedir + CoDi)
+        </button>
+    </header>
+
+    <!-- Tarjetas de estado de la Red de Agentes -->
+    <div id="red-agentes-nodos" class="agent-nodes-grid">
+        <div class="agent-node-card" data-agent="Orquestador Central">
+            <span class="agent-node-icon">🧠</span>
+            <div>
+                <strong>Orquestador Central</strong>
+                <small id="sub-motor-ia">Coordinador Gemini</small>
+            </div>
+        </div>
+        <div class="agent-node-card" data-agent="Agente de Inventario">
+            <span class="agent-node-icon">📦</span>
+            <div>
+                <strong>Agente de Inventario</strong>
+                <small>Stock crítico y catálogo</small>
+            </div>
+        </div>
+        <div class="agent-node-card" data-agent="Agente CoDi y Finanzas">
+            <span class="agent-node-icon">💳</span>
+            <div>
+                <strong>Agente CoDi & Finanzas</strong>
+                <small>QR/Push pey.mx y caja</small>
+            </div>
+        </div>
+        <div class="agent-node-card" data-agent="Agente de Proveedores">
+            <span class="agent-node-icon">🤝</span>
+            <div>
+                <strong>Agente de Proveedores</strong>
+                <small>Órdenes B2B y negociación</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompts sugeridos para el pitch -->
+    <div class="quick-prompts-bar">
+        <button type="button" class="prompt-chip" data-prompt="Revisa qué productos tienen stock bajo y genera las órdenes de compra con sus proveedores.">
+            📦 Auditar stock y pedir faltantes
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Genera un cobro CoDi QR de 185 pesos por venta de Café Molido Casa.">
+            ▣ Crear cobro CoDi QR ($185)
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Envía un cobro CoDi Push de 340 pesos al celular 5512345678 por 1 bolsa de Café Altura Oaxaca.">
+            📱 Enviar CoDi Push a celular
+        </button>
+        <button type="button" class="prompt-chip" data-prompt="Dame el diagnóstico financiero completo del negocio, cobros CoDi pendientes y estado de proveedores.">
+            📊 Diagnóstico 360° del negocio
+        </button>
+    </div>
+
+    <!-- Consola dividida: Chat Multi-Agente + Trazas de Ejecución -->
+    <div class="agent-console-layout">
+        <div class="assistant-chat-card">
+            <div id="asistente-mensajes" class="assistant-messages">
+                <div class="ai-msg ai-msg-assistant">
+                    <div class="ai-msg-header">🧠 Red de Agentes CuentaClara</div>
+                    <div class="ai-msg-body">
+                        ¡Hola! Soy el <strong>Orquestador Central</strong> de tu negocio. Coordino en tiempo real al
+                        <strong>Agente de Inventario</strong>, al <strong>Agente CoDi (pey)</strong> y al
+                        <strong>Agente de Proveedores</strong>.<br><br>
+                        Usa cualquiera de los atajos superiores, pulsa <strong>🚀 Piloto Automático</strong> o escríbeme
+                        cualquier instrucción operativa (ej. <em>"Cóbrale $250 por CoDi QR a un cliente"</em> o
+                        <em>"Revisa faltantes y haz el pedido al proveedor"</em>).
+                    </div>
+                </div>
+            </div>
+
+            <form id="form-asistente" class="chat-input-bar">
+                <input
+                    type="text"
+                    id="input-asistente"
+                    placeholder="Instruye a tu red de agentes (inventario, cobros CoDi, proveedores, caja)..."
+                    required
+                >
+                <button type="submit" id="btn-enviar-asistente" class="primary-button">Ejecutar ✦</button>
+            </form>
+        </div>
+
+        <aside class="agent-trace-card">
+            <div class="trace-header">
+                <h3>⚡ Trazabilidad Multi-Agente</h3>
+                <p>Delegaciones y herramientas ejecutadas en tiempo real.</p>
+            </div>
+            <div id="panel-trazas-agentes" class="trace-timeline">
+                <p class="trace-empty">Ejecuta una instrucción para observar cómo colaboran los agentes paso a paso.</p>
+            </div>
+        </aside>
+    </div>
+</section>

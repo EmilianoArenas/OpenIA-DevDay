@@ -1,0 +1,126 @@
+<section id="vista-inventario" class="page-view hidden">
+    <header class="page-header">
+        <div>
+            <p class="welcome-text">CONTROL DE EXISTENCIAS Y PUNTO DE VENTA</p>
+            <h1>Gestión de Inventario</h1>
+            <p class="subtitle">Monitorea stock en tiempo real, márgenes por producto y vincula ventas directas con CoDi.</p>
+        </div>
+
+        <div class="heading-buttons">
+            <button type="button" id="btn-auditar-inventario-ia" class="btn-secondary">
+                ✦ Auditar y pedir faltantes con IA
+            </button>
+            <button type="button" id="btn-abrir-form-producto" class="primary-button">
+                + Nuevo producto
+            </button>
+        </div>
+    </header>
+
+    <!-- Formulario desplegable de Producto -->
+    <div id="panel-form-producto" class="card-panel hidden">
+        <div class="panel-header">
+            <h3 id="titulo-form-producto">Registrar nuevo producto</h3>
+            <button type="button" id="btn-cerrar-form-producto" class="btn-ghost">Cerrar ×</button>
+        </div>
+
+        <form id="form-producto" class="grid-form">
+            <input type="hidden" id="prod-id">
+
+            <div class="form-field">
+                <label for="prod-nombre">Nombre del producto *</label>
+                <input type="text" id="prod-nombre" placeholder="Ej. Café Altura Oaxaca 1kg" required>
+            </div>
+
+            <div class="form-field">
+                <label for="prod-sku">SKU / Código</label>
+                <input type="text" id="prod-sku" placeholder="Ej. CAF-OAX-1K">
+            </div>
+
+            <div class="form-field">
+                <label for="prod-categoria">Categoría</label>
+                <input type="text" id="prod-categoria" placeholder="Ej. Café e Insumos" value="General">
+            </div>
+
+            <div class="form-field">
+                <label for="prod-unidad">Unidad</label>
+                <select id="prod-unidad">
+                    <option value="pieza">Pieza</option>
+                    <option value="bolsa">Bolsa</option>
+                    <option value="litro">Litro</option>
+                    <option value="paquete">Paquete</option>
+                    <option value="botella">Botella</option>
+                    <option value="kg">Kilogramo</option>
+                    <option value="caja">Caja</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="prod-costo">Costo de compra (MXN) *</label>
+                <input type="number" id="prod-costo" min="0" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="form-field">
+                <label for="prod-precio">Precio de venta (MXN) *</label>
+                <input type="number" id="prod-precio" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="form-field">
+                <label for="prod-stock">Stock actual *</label>
+                <input type="number" id="prod-stock" min="0" step="1" value="10" required>
+            </div>
+
+            <div class="form-field">
+                <label for="prod-minimo">Stock mínimo (alerta) *</label>
+                <input type="number" id="prod-minimo" min="0" step="1" value="5" required>
+            </div>
+
+            <div class="form-field form-field-span2">
+                <label for="prod-proveedor">Proveedor principal (para reabastecimiento IA)</label>
+                <select id="prod-proveedor">
+                    <option value="">-- Sin proveedor asignado --</option>
+                </select>
+            </div>
+
+            <div class="form-actions-bar form-field-span2">
+                <span id="error-producto" class="form-error"></span>
+                <button type="submit" class="primary-button">Guardar producto</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Barra de filtros -->
+    <div class="filter-bar">
+        <input
+            type="search"
+            id="buscar-inventario"
+            class="search-input"
+            placeholder="🔍 Buscar por nombre, SKU o categoría..."
+        >
+        <label class="checkbox-pill">
+            <input type="checkbox" id="filtro-stock-bajo">
+            <span>Mostrar solo stock crítico</span>
+        </label>
+    </div>
+
+    <!-- Tabla de productos -->
+    <div class="table-container">
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>Producto / SKU</th>
+                    <th>Categoría</th>
+                    <th>Proveedor</th>
+                    <th>Costo / Venta</th>
+                    <th>Existencias</th>
+                    <th>Estado</th>
+                    <th>Acciones rápidas</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-inventario">
+                <tr>
+                    <td colspan="7" class="empty-message">Cargando inventario...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

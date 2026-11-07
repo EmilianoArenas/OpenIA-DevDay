@@ -1,37 +1,70 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CuentaClara | Panel financiero</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CuentaClara | Inventario, Pagos CoDi (pey) y Red de Agentes IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
+    <!-- Barra superior móvil / tablet -->
+    <header class="mobile-topbar">
+        <button type="button" id="btn-abrir-sidebar" class="mobile-menu-btn" aria-label="Abrir menú">
+            ☰
+        </button>
+        <div class="mobile-brand">
+            <span class="brand-icon brand-icon-sm">C</span>
+            <span>CuentaClara</span>
+        </div>
+        <button type="button" id="btn-mobile-piloto" class="mobile-ai-btn">
+            ✦ IA
+        </button>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
 
     <div class="app-container">
-
         {% include 'partials/sidebar.html' %}
 
         <main class="main-content">
-
             {% include 'pages/dashboard.html' %}
-
+            {% include 'pages/inventario.html' %}
             {% include 'pages/pagos.html' %}
-
+            {% include 'pages/proveedores.html' %}
             {% include 'pages/asistente.html' %}
-
         </main>
-
     </div>
 
+    <!-- Barra de navegación inferior táctil para celulares -->
+    <nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
+        <a href="#" class="nav-link bottom-tab active" data-view="dashboard">
+            <span class="tab-icon">▦</span>
+            <span class="tab-text">Panel</span>
+        </a>
+        <a href="#" class="nav-link bottom-tab" data-view="inventario">
+            <span class="tab-icon">📦</span>
+            <span class="tab-text">Stock</span>
+        </a>
+        <a href="#" class="nav-link bottom-tab" data-view="pagos">
+            <span class="tab-icon">◈</span>
+            <span class="tab-text">CoDi</span>
+        </a>
+        <a href="#" class="nav-link bottom-tab" data-view="proveedores">
+            <span class="tab-icon">🚚</span>
+            <span class="tab-text">Proveedores</span>
+        </a>
+        <a href="#" class="nav-link bottom-tab" data-view="asistente">
+            <span class="tab-icon">✦</span>
+            <span class="tab-text">Agentes</span>
+        </a>
+    </nav>
+
     {% include 'partials/modal_movimiento.html' %}
+    <div id="toast-container" class="toast-container"></div>
 
-    <script type="module"
-        src="{{ url_for('static', filename='js/app.js') }}">
-    </script>
-
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

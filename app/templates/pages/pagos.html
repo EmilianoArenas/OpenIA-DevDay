@@ -1,34 +1,69 @@
-
 <section id="vista-pagos" class="page-view hidden">
-
     <header class="page-header">
         <div>
-            <h1>Pagos</h1>
-            <p id="p1-pagos">Genera solicitudes de pago para tu negocio.</p>
+            <p class="welcome-text">COBROS DIGITALES BANXICO SPEI · 0% COMISIÓN</p>
+            <h1>Pagos CoDi con API pey</h1>
+            <p id="p1-pagos" class="subtitle">Genera códigos QR dinámicos o notificaciones Push directas al celular bancario de tu cliente.</p>
+        </div>
+
+        <div id="badge-estado-pey" class="pey-status-pill">
+            ⚡ Adaptador Híbrido pey.mx · Activo
         </div>
     </header>
 
     <div class="payments-layout">
-
+        <!-- Generador CoDi -->
         <div class="payment-form-container">
-
-            <h2 >Crear solicitud de pago</h2>
+            <h2>Nueva solicitud CoDi</h2>
 
             <form id="form-pago">
+                <div class="codi-mode-tabs">
+                    <label class="mode-tab active" id="tab-modo-qr">
+                        <input type="radio" name="tipo_cobro" value="qr" checked>
+                        <span>▣ Código QR CoDi</span>
+                    </label>
+                    <label class="mode-tab" id="tab-modo-push">
+                        <input type="radio" name="tipo_cobro" value="push">
+                        <span>📱 Notificación Push</span>
+                    </label>
+                </div>
+
+                <div id="grupo-celular-codi" class="form-group hidden">
+                    <label for="celular-pago">Celular del cliente (10 dígitos CoDi)</label>
+                    <input
+                        type="tel"
+                        id="celular-pago"
+                        maxlength="10"
+                        placeholder="Ej. 5512345678"
+                    >
+                </div>
+
+                <!-- Carrito rápido vinculado a inventario -->
+                <div class="pos-cart-box">
+                    <label>Vincular productos del inventario (descuenta stock al liquidar)</label>
+                    <div class="pos-cart-controls">
+                        <select id="selector-producto-pago">
+                            <option value="">-- Selecciona un producto opcional --</option>
+                        </select>
+                        <input type="number" id="cantidad-producto-pago" min="1" value="1" class="qty-input">
+                        <button type="button" id="btn-agregar-item-codi" class="btn-secondary">+ Agregar</button>
+                    </div>
+                    <ul id="lista-carrito-codi" class="cart-items-list"></ul>
+                </div>
 
                 <div class="form-group">
-                    <label for="concepto-pago">Concepto</label>
+                    <label for="concepto-pago">Concepto de cobro</label>
                     <input
                         type="text"
                         id="concepto-pago"
                         name="concepto"
-                        placeholder="Ej. Venta de producto"
+                        placeholder="Ej. Venta mostrador Café Oaxaca"
                         required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="monto-pago">Monto (MXN)</label>
+                    <label for="monto-pago">Monto total (MXN)</label>
                     <input
                         type="number"
                         id="monto-pago"
@@ -42,64 +77,62 @@
 
                 <p id="error-pago" class="error-message"></p>
 
-                <button type="submit" class="btn-primary">
-                    Generar código QR
+                <button type="submit" class="primary-button full-width">
+                    ◈ Emitir Solicitud CoDi (pey)
                 </button>
-
             </form>
 
+            <!-- Resultado activo CoDi QR / Push -->
             <div id="resultado-qr" class="qr-result hidden">
+                <div class="qr-badge-header">
+                    <span id="etiqueta-modalidad-qr" class="pill pill-codi">CoDi QR</span>
+                    <span id="external-id-pago" class="mono-text"></span>
+                </div>
 
-                <h3>Solicitud generada</h3>
+                <h3 id="titulo-solicitud-generada">Solicitud CoDi activa</h3>
+                <p id="referencia-pago" class="mono-text"></p>
 
-                <p id="referencia-pago"></p>
+                <img id="imagen-qr" src="" alt="Código QR CoDi">
 
-                <img id="imagen-qr" src="" alt="Código QR del pago">
-
-                <p>
-                    Este QR contiene información de una solicitud
-                    de pago en modo demostración.
+                <p id="nota-qr-estado" class="qr-helper-text">
+                    Escanea desde cualquier app bancaria con CoDi o dispara el Webhook de liquidación SPEI para probar el flujo completo.
                 </p>
 
-                <button type="button" id="btn-simular-pago" class="btn-primary">
-                    Simular confirmación
-                </button>
-
+                <div class="qr-actions">
+                    <button type="button" id="btn-simular-pago" class="primary-button">
+                        ⚡ Simular Webhook pey (Liquidar SPEI)
+                    </button>
+                    <button type="button" id="btn-cancelar-pago-activo" class="btn-danger-outline">
+                        Cancelar
+                    </button>
+                </div>
             </div>
-
         </div>
 
+        <!-- Historial CoDi -->
         <div class="payments-history">
-
-            <h2>Historial de pagos</h2>
+            <div class="section-heading">
+                <div>
+                    <h2> Transacciones CoDi y Webhooks</h2>
+                    <p>Cobros a clientes y liquidaciones B2B a proveedores conciliados en tiempo real.</p>
+                </div>
+            </div>
 
             <div class="table-container">
-
-                <table>
+                <table class="responsive-table">
                     <thead>
                         <tr>
-                            <th>Concepto</th>
+                            <th>Concepto / Flujo</th>
+                            <th>Canal</th>
                             <th>Monto</th>
-                            <th>Referencia</th>
+                            <th>Referencia / SPEI</th>
                             <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
-
-                    <tbody id="tabla-pagos">
-                        <!-- Los pagos se cargan desde pagos.js -->
-                    </tbody>
+                    <tbody id="tabla-pagos"></tbody>
                 </table>
-
             </div>
-
         </div>
-
     </div>
-
-    <p class="demo-notice">
-        Modo demostración: no se realizan transferencias ni cobros reales.
-        La confirmación es simulada y no acredita la recepción de dinero.
-    </p>
-
 </section>

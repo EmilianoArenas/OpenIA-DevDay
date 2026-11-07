@@ -1,0 +1,153 @@
+<section id="vista-proveedores" class="page-view hidden">
+    <header class="page-header">
+        <div>
+            <p class="welcome-text">CADENA DE SUMINISTRO Y PAGOS B2B SIN COMISIÓN</p>
+            <h1>Proveedores, Pedidos y Comunicación</h1>
+            <p class="subtitle">Negocia entregas, levanta órdenes de compra, liquida con CoDi y suma mercancía al inventario en un clic.</p>
+        </div>
+
+        <div class="heading-buttons">
+            <button type="button" id="btn-abrir-form-proveedor" class="btn-secondary">
+                + Nuevo proveedor
+            </button>
+            <button type="button" id="btn-abrir-form-orden" class="primary-button">
+                📦 Nueva orden de compra
+            </button>
+        </div>
+    </header>
+
+    <!-- Formulario Nuevo Proveedor -->
+    <div id="panel-form-proveedor" class="card-panel hidden">
+        <div class="panel-header">
+            <h3>Alta de proveedor con CoDi</h3>
+            <button type="button" id="btn-cerrar-form-proveedor" class="btn-ghost">Cerrar ×</button>
+        </div>
+        <form id="form-proveedor" class="grid-form">
+            <div class="form-field">
+                <label for="prov-nombre">Empresa / Proveedor *</label>
+                <input type="text" id="prov-nombre" placeholder="Ej. Distribuidora del Centro" required>
+            </div>
+            <div class="form-field">
+                <label for="prov-contacto">Persona de contacto</label>
+                <input type="text" id="prov-contacto" placeholder="Ej. Mariana Gómez">
+            </div>
+            <div class="form-field">
+                <label for="prov-telefono">Celular CoDi (10 dígitos) *</label>
+                <input type="tel" id="prov-telefono" maxlength="10" placeholder="Ej. 5587654321" required>
+            </div>
+            <div class="form-field">
+                <label for="prov-categoria">Categoría</label>
+                <input type="text" id="prov-categoria" placeholder="Ej. Abarrotes / Lácteos" value="Insumos">
+            </div>
+            <div class="form-field">
+                <label for="prov-clabe">CLABE interbancaria (opcional)</label>
+                <input type="text" id="prov-clabe" maxlength="18" placeholder="18 dígitos">
+            </div>
+            <div class="form-field">
+                <label for="prov-horas">Tiempo de entrega (horas)</label>
+                <input type="number" id="prov-horas" min="1" value="24">
+            </div>
+            <div class="form-field form-field-span2">
+                <label for="prov-notas">Condiciones / Notas comerciales</label>
+                <input type="text" id="prov-notas" placeholder="Ej. Acepta CoDi Push con 5% de descuento por pronto pago">
+            </div>
+            <div class="form-actions-bar form-field-span2">
+                <span id="error-proveedor" class="form-error"></span>
+                <button type="submit" class="primary-button">Guardar proveedor</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Formulario Nueva Orden de Compra -->
+    <div id="panel-form-orden" class="card-panel hidden">
+        <div class="panel-header">
+            <h3>Emitir Orden de Compra B2B</h3>
+            <button type="button" id="btn-cerrar-form-orden" class="btn-ghost">Cerrar ×</button>
+        </div>
+        <form id="form-orden" class="grid-form">
+            <div class="form-field">
+                <label for="orden-proveedor">Proveedor *</label>
+                <select id="orden-proveedor" required></select>
+            </div>
+            <div class="form-field">
+                <label for="orden-producto">Producto a reabastecer *</label>
+                <select id="orden-producto" required></select>
+            </div>
+            <div class="form-field">
+                <label for="orden-cantidad">Cantidad a solicitar *</label>
+                <input type="number" id="orden-cantidad" min="1" value="5" required>
+            </div>
+            <div class="form-field">
+                <label for="orden-notas">Instrucciones de entrega</label>
+                <input type="text" id="orden-notas" placeholder="Ej. Entregar por la mañana en mostrador">
+            </div>
+            <div class="form-actions-bar form-field-span2">
+                <span id="error-orden" class="form-error"></span>
+                <button type="submit" class="primary-button">Enviar orden y notificar al proveedor</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Espacio dividido: Directorio + Canal B2B -->
+    <div class="suppliers-workspace">
+        <div class="suppliers-list-panel">
+            <h3>Directorio de proveedores</h3>
+            <p class="panel-sub">Selecciona un proveedor para abrir su canal directo.</p>
+            <div id="lista-proveedores-cards" class="supplier-cards-stack"></div>
+        </div>
+
+        <div class="supplier-chat-panel">
+            <div class="chat-panel-header">
+                <div>
+                    <h3 id="chat-proveedor-titulo">Selecciona un proveedor</h3>
+                    <p id="chat-proveedor-sub" class="panel-sub">Canal directo B2B + notificaciones de pago CoDi</p>
+                </div>
+                <button type="button" id="btn-simular-respuesta-prov" class="btn-secondary">
+                    🤖 Simular respuesta del proveedor
+                </button>
+            </div>
+
+            <div id="chat-mensajes-lista" class="chat-messages-box"></div>
+
+            <form id="form-mensaje-proveedor" class="chat-input-bar">
+                <input
+                    type="text"
+                    id="input-mensaje-proveedor"
+                    placeholder="Escribe un mensaje al proveedor (cotización, horario, confirmación CoDi)..."
+                    required
+                >
+                <button type="submit" class="primary-button">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de Órdenes de Compra -->
+    <section class="movements-section">
+        <div class="section-heading">
+            <div>
+                <h2>Órdenes de compra y reabastecimiento</h2>
+                <p>Liquida a tus proveedores con CoDi sin comisiones y suma la mercancía recibida directo a tu inventario.</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="responsive-table">
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Proveedor / CoDi</th>
+                        <th>Detalle de pedido</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Operaciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-ordenes">
+                    <tr>
+                        <td colspan="6" class="empty-message">Cargando órdenes de compra...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>

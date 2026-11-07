@@ -1,96 +1,133 @@
-
-<!-- Contenido principal -->
 <section id="vista-dashboard" class="page-view">
-<header class="topbar">
-    <div>
-        <p class="welcome-text">PANEL FINANCIERO</p>
-        <h1>Bienvenido a CuentaClara</h1>
-        <p class="subtitle">Aquí tienes el resumen de tu negocio.</p>
-    </div>
-
-    <div class="business-badge">
-        <span class="business-avatar">C</span>
-        <span id="nombre-negocio">Cargando negocio...</span>
-    </div>
-</header>
-
-<!-- Resumen financiero -->
-<section class="summary-section">
-    <div class="section-heading">
+    <header class="topbar">
         <div>
-            <h2>Resumen financiero</h2>
-            <p>Conoce el estado actual de tu negocio.</p>
+            <p class="welcome-text">CENTRO DE OPERACIÓN DEL VENDEDOR</p>
+            <h1>Bienvenido a CuentaClara</h1>
+            <p class="subtitle">Control unificado de finanzas, inventario, cobros CoDi (pey) y proveedores.</p>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="business-badge">
+                <span class="business-avatar">C</span>
+                <div>
+                    <span id="nombre-negocio" class="business-name">Cargando negocio...</span>
+                    <small id="clabe-negocio" class="business-meta">CoDi SPEI activo</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner dinámico de alerta de inventario -->
+    <div id="alerta-stock-dashboard" class="alert-banner hidden">
+        <div class="alert-banner-info">
+            <span class="alert-icon">⚠️</span>
+            <div>
+                <strong id="alerta-stock-titulo">Productos en nivel crítico de inventario</strong>
+                <p id="alerta-stock-detalle">La Red de Agentes puede levantar las órdenes con tus proveedores automáticamente.</p>
+            </div>
+        </div>
+        <div class="alert-banner-actions">
+            <button type="button" id="btn-alerta-ir-inventario" class="btn-secondary">Ver inventario</button>
+            <button type="button" id="btn-alerta-autonomo" class="primary-button">✦ Reabastecer con Agentes IA</button>
         </div>
     </div>
 
-    <div class="summary-grid">
+    <!-- Tarjetas KPI -->
+    <section class="summary-section">
+        <div class="summary-grid summary-grid-6">
+            <article class="summary-card">
+                <div class="card-top">
+                    <span>Ingresos Totales</span>
+                    <span class="card-icon income-icon">↗</span>
+                </div>
+                <h3 id="total-ingresos">$0.00</h3>
+                <p id="sub-ingresos-codi">CoDi sin comisión: $0.00</p>
+            </article>
 
-        <article class="summary-card">
-            <div class="card-top">
-                <span>Ingresos</span>
-                <span class="card-icon income-icon">↗</span>
+            <article class="summary-card">
+                <div class="card-top">
+                    <span>Gastos y Compras</span>
+                    <span class="card-icon expense-icon">↙</span>
+                </div>
+                <h3 id="total-gastos">$0.00</h3>
+                <p>Egresos operativos e insumos</p>
+            </article>
+
+            <article class="summary-card">
+                <div class="card-top">
+                    <span>Ganancia Neta</span>
+                    <span class="card-icon profit-icon">◇</span>
+                </div>
+                <h3 id="total-ganancias">$0.00</h3>
+                <p>Flujo neto disponible</p>
+            </article>
+
+            <article class="summary-card clickable-card" data-goto="inventario">
+                <div class="card-top">
+                    <span>Inventario y Alertas</span>
+                    <span class="card-icon warn-icon">📦</span>
+                </div>
+                <h3 id="kpi-stock-bajo">0 alertas</h3>
+                <p id="sub-valor-inventario">Valor en costo: $0.00</p>
+            </article>
+
+            <article class="summary-card clickable-card" data-goto="pagos">
+                <div class="card-top">
+                    <span>Cobros CoDi Pendientes</span>
+                    <span class="card-icon codi-icon">◈</span>
+                </div>
+                <h3 id="kpi-pagos-pendientes">0</h3>
+                <p>Esperando autorización SPEI</p>
+            </article>
+
+            <article class="summary-card clickable-card" data-goto="proveedores">
+                <div class="card-top">
+                    <span>Órdenes Proveedores</span>
+                    <span class="card-icon supplier-icon">🚚</span>
+                </div>
+                <h3 id="kpi-ordenes-activas">0</h3>
+                <p>Pedidos B2B en seguimiento</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Movimientos recientes -->
+    <section class="movements-section">
+        <div class="section-heading">
+            <div>
+                <h2>Movimientos financieros recientes</h2>
+                <p>Ingresos conciliados por CoDi, ventas en mostrador y pagos a proveedores.</p>
             </div>
-            <h3 id="total-ingresos">$0.00</h3>
-            <p>Dinero que ha entrado</p>
-        </article>
 
-        <article class="summary-card">
-            <div class="card-top">
-                <span>Gastos</span>
-                <span class="card-icon expense-icon">↙</span>
+            <div class="heading-buttons">
+                <button type="button" class="btn-secondary" data-goto="pagos">
+                    ◈ Cobrar con CoDi
+                </button>
+                <button class="primary-button" id="btn-nuevo-movimiento">
+                    + Nuevo movimiento
+                </button>
             </div>
-            <h3 id="total-gastos">$0.00</h3>
-            <p>Dinero que ha salido</p>
-        </article>
-
-        <article class="summary-card">
-            <div class="card-top">
-                <span>Ganancias</span>
-                <span class="card-icon profit-icon">◇</span>
-            </div>
-            <h3 id="total-ganancias">$0.00</h3>
-            <p>Resultado de tu negocio</p>
-        </article>
-
-    </div>
-</section>
-
-<!-- Movimientos -->
-<section class="movements-section">
-    <div class="section-heading">
-        <div>
-            <h2>Movimientos recientes</h2>
-            <p>Consulta los últimos ingresos y gastos registrados.</p>
         </div>
 
-        <h2 id="titulo-modal">Nuevo movimiento</h2>
-
-        <button class="primary-button" id="btn-nuevo-movimiento">
-            + Nuevo movimiento
-        </button>
-    </div>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Descripción</th>
-                    <th>Categoría</th>
-                    <th>Fecha</th>
-                    <th>Tipo</th>
-                    <th>Monto</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-
-            <tbody id="tabla-movimientos">
-                <tr>
-                    <td colspan="5" class="empty-message">
-                        Cargando movimientos...
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+        <div class="table-container">
+            <table class="responsive-table">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Método</th>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-movimientos">
+                    <tr>
+                        <td colspan="7" class="empty-message">Cargando movimientos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </section>

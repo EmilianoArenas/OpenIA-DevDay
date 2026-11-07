@@ -1,54 +1,35 @@
-
-// Negocio seleccionado actualmente
 export let negocioActual = null;
 
-/**
- * Obtiene los negocios disponibles desde Flask*/
 export async function cargarNegocios() {
     try {
         const respuesta = await fetch("/api/negocios");
-
         if (!respuesta.ok) {
             throw new Error("No se pudieron obtener los negocios");
         }
 
         const negocios = await respuesta.json();
-
         if (!Array.isArray(negocios) || negocios.length === 0) {
             negocioActual = null;
-            mostrarSinNegocios();
-            return;
+            mostrarNombreNegocio("Sin negocios registrados", "");
+            return null;
         }
 
         negocioActual = negocios[0];
-
-        mostrarNombreNegocio(negocioActual.nombre);
-
-        // Devolvemos el negocio para que otros módulos puedan utilizarlo.
+        mostrarNombreNegocio(negocioActual.nombre, negocioActual.descripcion || "CoDi SPEI activo");
         return negocioActual;
-
     } catch (error) {
         console.error("Error al cargar negocios:", error);
-        mostrarErrorNegocios();
+        mostrarNombreNegocio("Error al cargar negocio", "");
+        return null;
     }
 }
 
-/**
- * Actualiza el nombre del negocio en el encabezado.*/
-function mostrarNombreNegocio(nombre) {
-    const elemento = document.getElementById("nombre-negocio");
+function mostrarNombreNegocio(nombre, subtitulo) {
+    const elNombre = document.getElementById("nombre-negocio");
+    const elAvatar = document.querySelector(".business-avatar");
+    const elMeta = document.getElementById("clabe-negocio");
 
-    if (elemento) {
-        elemento.textContent = nombre;
-    }
-}
-
-/*Muestra un mensaje cuando todavía no hay negocios*/
-function mostrarSinNegocios() {
-    mostrarNombreNegocio("Sin negocios registrados");
-}
-
-/* Informa si ocurrió un error al consultar los negocios.*/
-function mostrarErrorNegocios() {
-    mostrarNombreNegocio("Error al cargar negocio");
+    if (elNombre) elNombre.textContent = nombre;
+    if (elAvatar && nombre) elAvatar.textContent = nombre.trim().charAt(0).toUpperCase();
+    if (elMeta && subtitulo) elMeta.textContent = subtitulo;
 }
